@@ -1,0 +1,182 @@
+/* Límite mensual: tarjeta de presupuesto */
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: clamp(1rem, 3vw, 2rem);
+}
+
+.container {
+    width: min(100%, 540px);
+    padding: clamp(1.5rem, 4vw, 2.3rem);
+    background: var(--papel-hoja);
+    border: 1px solid var(--linea);
+    border-top: 4px solid var(--acento);
+    border-radius: 16px;
+    box-shadow: var(--sombra-hoja);
+}
+
+.container .folio {
+    margin-bottom: 0.5rem;
+}
+
+h1 {
+    margin: 0 0 1.4rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px dashed var(--linea-fuerte);
+    font-size: clamp(1.8rem, 4.5vw, 2.4rem);
+}
+
+.mensaje {
+    margin-bottom: 1.15rem;
+    padding: 0.78rem 0.95rem;
+    border: 1px solid;
+    border-left-width: 3px;
+    border-radius: var(--radio-sm);
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.mensaje.success {
+    background: var(--ok-suave);
+    border-color: var(--ok-borde);
+    border-left-color: var(--ok);
+    color: var(--ok);
+}
+
+.mensaje.error {
+    background: var(--alerta-suave);
+    border-color: var(--alerta-borde);
+    border-left-color: var(--alerta);
+    color: var(--alerta);
+}
+
+.form-group {
+    margin-bottom: 1.1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--tinta-2);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"] {
+    width: 100%;
+    padding: 0.68rem 0.85rem;
+    background: var(--papel);
+    border: 1px solid var(--linea-fuerte);
+    border-radius: var(--radio-sm);
+    color: var(--tinta);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+#monto {
+    font-family: var(--fuente-titulo);
+    font-size: 1.3rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus {
+    background: var(--papel-hoja);
+    border-color: var(--acento);
+    box-shadow: var(--anillo-foco);
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.65rem 0.85rem;
+    background: var(--papel);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio-sm);
+}
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--acento);
+    cursor: pointer;
+}
+
+.checkbox-group label {
+    margin-bottom: 0;
+    cursor: pointer;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.88rem;
+    color: var(--tinta);
+}
+
+button {
+    width: 100%;
+    margin-top: 0.45rem;
+    padding: 0.85rem 1.2rem;
+    background: var(--acento);
+    border: 1px solid var(--acento);
+    border-radius: var(--radio-sm);
+    color: var(--acento-tinta);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover {
+    background: var(--acento-hover);
+    border-color: var(--acento-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--sombra-btn);
+}
+
+button:active {
+    transform: none;
+    box-shadow: none;
+}
+
+.volver {
+    margin-top: 1.2rem;
+    padding-top: 0.95rem;
+    border-top: 1px dashed var(--linea-fuerte);
+    text-align: center;
+}
+
+.volver a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--tinta-2);
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.volver a svg.lucide {
+    width: 15px;
+    height: 15px;
+}
+
+.volver a:hover {
+    color: var(--acento-texto);
+}
+
+@media (max-width: 420px) {
+    .container {
+        padding: 1.35rem 1.15rem;
+    }
+}

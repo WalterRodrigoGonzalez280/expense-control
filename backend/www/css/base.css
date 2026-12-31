@@ -1,0 +1,334 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap');
+
+/*
+ * Sistema visual de Expense Control:
+ * superficies minerales limpias, tinta profunda, tipografía tabular (Fraunces + Public Sans),
+ * un acento sólido por paleta (--p-1) y detalles de comprobante moderno sin gradientes.
+ */
+:root {
+    color-scheme: light;
+    /* Superficies */
+    --papel: #f5f6f3;
+    --papel-hoja: #ffffff;
+    --papel-alt: #eceee8;
+    --papel-hover: #f0f2ed;
+
+    /* Tinta */
+    --tinta: #161a17;
+    --tinta-2: #525c55;
+    --tinta-3: #78827a;
+
+    /* Bordes y separadores */
+    --linea: #e2e5de;
+    --linea-fuerte: #c5cac0;
+    --linea-suave: rgba(22, 26, 23, 0.04);
+
+    /* Acento dinámico (desde temas.css) */
+    --acento: var(--p-1);
+    --acento-hover: var(--p-2);
+    --acento-texto: var(--p-1);
+    --acento-tinta: #ffffff;
+    --acento-suave: rgba(var(--p-1-rgb), 0.085);
+    --acento-borde: rgba(var(--p-1-rgb), 0.24);
+
+    /* Estados financieros semánticos */
+    --alerta: #b9382c;
+    --alerta-suave: rgba(185, 56, 44, 0.08);
+    --alerta-borde: rgba(185, 56, 44, 0.25);
+    --ok: #1f7a4c;
+    --ok-suave: rgba(31, 122, 76, 0.09);
+    --ok-borde: rgba(31, 122, 76, 0.25);
+    --aviso: #b46b14;
+    --aviso-suave: rgba(180, 107, 20, 0.1);
+
+    /* Tipografía original (sin cambios) */
+    --fuente-titulo: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --fuente-texto: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    /* Forma y elevación sutil (sin sombras duras ni glow) */
+    --radio: 12px;
+    --radio-sm: 8px;
+    --radio-xs: 6px;
+    --radio-pill: 999px;
+    --sombra-hoja: 0 1px 2px rgba(22, 26, 23, 0.04), 0 6px 20px rgba(22, 26, 23, 0.035);
+    --sombra-hover: 0 2px 6px rgba(22, 26, 23, 0.06), 0 12px 28px rgba(22, 26, 23, 0.06);
+    --sombra-btn: 0 2px 6px rgba(22, 26, 23, 0.12);
+    --anillo-foco: 0 0 0 3px rgba(var(--p-1-rgb), 0.18);
+}
+
+body.oscuro {
+    color-scheme: dark;
+    --papel: #101211;
+    --papel-hoja: #191c1a;
+    --papel-alt: #232724;
+    --papel-hover: #202421;
+    --tinta: #f1f3ef;
+    --tinta-2: #adb5af;
+    --tinta-3: #838c85;
+    --linea: #2a2f2b;
+    --linea-fuerte: #3d443e;
+    --linea-suave: rgba(255, 255, 255, 0.04);
+    --acento: var(--p-2);
+    --acento-hover: var(--p-3);
+    --acento-texto: var(--p-acento-oscuro, #b89eff);
+    --acento-tinta: #ffffff;
+    --acento-suave: rgba(var(--p-2-rgb), 0.22);
+    --acento-borde: rgba(var(--p-2-rgb), 0.42);
+    --alerta: #ef7e73;
+    --alerta-suave: rgba(239, 126, 115, 0.14);
+    --alerta-borde: rgba(239, 126, 115, 0.32);
+    --ok: #5bc28c;
+    --ok-suave: rgba(91, 194, 140, 0.14);
+    --ok-borde: rgba(91, 194, 140, 0.32);
+    --aviso: #e6a84c;
+    --aviso-suave: rgba(230, 168, 76, 0.14);
+    --sombra-hoja: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.24);
+    --sombra-hover: 0 4px 12px rgba(0, 0, 0, 0.4), 0 14px 32px rgba(0, 0, 0, 0.3);
+    --sombra-btn: 0 3px 10px rgba(0, 0, 0, 0.4);
+    --anillo-foco: 0 0 0 3px rgba(var(--p-2-rgb), 0.34);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--tinta);
+    background-color: var(--papel);
+    font-family: var(--fuente-texto);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4 {
+    margin: 0 0 0.5em;
+    font-family: var(--fuente-titulo);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--tinta);
+}
+
+p {
+    margin: 0 0 1rem;
+}
+
+a {
+    color: var(--acento-texto);
+    text-underline-offset: 3px;
+}
+
+img {
+    max-width: 100%;
+}
+
+button, input, select, textarea {
+    font: inherit;
+    color: inherit;
+}
+
+select option {
+    background: var(--papel-hoja);
+    color: var(--tinta);
+}
+
+button {
+    cursor: pointer;
+}
+
+::selection {
+    color: var(--acento-tinta);
+    background: var(--acento);
+}
+
+:focus-visible {
+    outline: 2px solid var(--acento);
+    outline-offset: 2px;
+}
+
+.mensaje-error,
+.mensaje-ok {
+    margin: 0 0 1rem;
+    padding: 0.78rem 0.95rem;
+    border: 1px solid var(--alerta-borde);
+    border-left: 3px solid var(--alerta);
+    border-radius: var(--radio-sm);
+    background: var(--alerta-suave);
+    color: var(--alerta);
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+
+.mensaje-ok {
+    border-color: var(--ok-borde);
+    border-left-color: var(--ok);
+    background: var(--ok-suave);
+    color: var(--ok);
+}
+
+/* Eyebrow limpio para identificar sección en cada vista */
+.folio {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.55rem;
+    color: var(--tinta-3);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.folio::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radio-pill);
+    background: var(--acento);
+    flex-shrink: 0;
+}
+
+.cabecera-pagina {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid var(--linea);
+}
+
+.cabecera-pagina h1 {
+    margin-bottom: 0.35rem;
+    font-size: clamp(2rem, 5vw, 3.1rem);
+}
+
+.total-pagina {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.9rem;
+    margin: 0.75rem 0 0;
+    color: var(--tinta-2);
+}
+
+.total-pagina span {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.total-pagina strong {
+    color: var(--tinta);
+    font-family: var(--fuente-titulo);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+/* Modales compartidos */
+#modalOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(16, 18, 17, 0.48);
+    backdrop-filter: blur(2px);
+}
+
+#editarModal,
+#agregarModal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 1000;
+    width: min(92vw, 520px);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 1.65rem 1.75rem;
+    transform: translate(-50%, -50%);
+    background: var(--papel-hoja);
+    border: 1px solid var(--linea);
+    border-top: 4px solid var(--acento);
+    border-radius: var(--radio);
+    box-shadow: 0 20px 50px rgba(16, 18, 17, 0.22);
+}
+
+#editarModal h3,
+#agregarModal h3 {
+    margin-bottom: 1.15rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px dashed var(--linea-fuerte);
+    font-size: 1.45rem;
+}
+
+#editarModal .form-group,
+#agregarModal .form-group {
+    margin-bottom: 1rem;
+}
+
+#editarModal label,
+#agregarModal label {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--tinta-2);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+#editarModal input,
+#editarModal select,
+#editarModal textarea,
+#agregarModal input,
+#agregarModal select,
+#agregarModal textarea {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    background: var(--papel-hoja);
+    border: 1px solid var(--linea-fuerte);
+    border-radius: var(--radio-sm);
+    font-size: 0.94rem;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#editarModal input:focus,
+#editarModal select:focus,
+#editarModal textarea:focus,
+#agregarModal input:focus,
+#agregarModal select:focus,
+#agregarModal textarea:focus {
+    border-color: var(--acento);
+    box-shadow: var(--anillo-foco);
+}
+
+#editarModal input[readonly] {
+    background: var(--papel-alt);
+    color: var(--tinta-3);
+    border-color: var(--linea);
+}
+
+#editarModal .form-actions,
+#agregarModal .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.35rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--linea);
+}
+
+@media (max-width: 480px) {
+    #editarModal,
+    #agregarModal {
+        padding: 1.25rem;
+    }
+}

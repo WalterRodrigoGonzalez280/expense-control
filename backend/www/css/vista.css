@@ -1,0 +1,81 @@
+@import url('cards.css');
+
+/* Índice de edición */
+
+body {
+    min-height: 100vh;
+    padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.vista-barra {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem 1.25rem;
+    width: min(100%, 1040px);
+    margin: 0 auto;
+    padding-bottom: 1.15rem;
+    border-bottom: 1px solid var(--linea);
+}
+
+.vista-barra .folio {
+    margin: 0 0 0.35rem;
+}
+
+.vista-barra h1 {
+    margin: 0;
+    font-size: clamp(1.9rem, 4.5vw, 2.75rem);
+}
+
+.btn-dashboard {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.6rem 1rem;
+    background: var(--papel-hoja);
+    border: 1px solid var(--linea-fuerte);
+    border-radius: var(--radio-sm);
+    color: var(--tinta);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-dashboard i,
+.btn-dashboard svg.lucide {
+    width: 15px;
+    height: 15px;
+    color: var(--tinta-3);
+}
+
+.btn-dashboard:hover {
+    border-color: var(--tinta);
+    background: var(--papel-hover);
+}
+
+section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 13rem);
+    padding: 2rem 0 1rem;
+}
+
+.cards-grid {
+    width: min(100%, 1040px);
+    margin: 0 auto;
+}
+
+@media (max-width: 760px) {
+    section {
+        min-height: auto;
+        padding: 1.5rem 0;
+    }
+
+    .vista-barra {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

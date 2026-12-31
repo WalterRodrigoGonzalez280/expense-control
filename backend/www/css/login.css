@@ -1,0 +1,146 @@
+/* Acceso: tarjeta limpia */
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 1.25rem;
+}
+
+.login-container {
+    width: min(100%, 420px);
+    padding: clamp(1.75rem, 5vw, 2.4rem);
+    background: var(--papel-hoja);
+    border: 1px solid var(--linea);
+    border-top: 4px solid var(--acento);
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(22, 26, 23, 0.04), 0 18px 44px rgba(22, 26, 23, 0.07);
+}
+
+.login-container .folio {
+    margin-bottom: 0.6rem;
+}
+
+.login-container h2 {
+    margin-bottom: 1.45rem;
+    font-size: clamp(1.9rem, 5.5vw, 2.35rem);
+}
+
+.login-container label {
+    display: block;
+    margin: 0 0 0.35rem;
+    color: var(--tinta-2);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.login-container input {
+    width: 100%;
+    margin-bottom: 1.1rem;
+    padding: 0.68rem 0.85rem;
+    background: var(--papel);
+    border: 1px solid var(--linea-fuerte);
+    border-radius: var(--radio-sm);
+    outline: none;
+    font-size: 0.96rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.login-container input:focus {
+    background: var(--papel-hoja);
+    border-color: var(--acento);
+    box-shadow: var(--anillo-foco);
+}
+
+.login-container input::placeholder {
+    color: var(--tinta-3);
+    opacity: 1;
+}
+
+.login-container input:invalid:focus {
+    border-color: var(--alerta);
+    box-shadow: 0 0 0 3px var(--alerta-suave);
+}
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    padding-right: 2.6rem;
+}
+
+.password-wrapper img {
+    position: absolute;
+    top: 0.72rem;
+    right: 0.75rem;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    opacity: 0.52;
+}
+
+body.oscuro .password-wrapper img {
+    filter: invert(0.88);
+    opacity: 0.8;
+}
+
+.login-container button {
+    width: 100%;
+    margin: 0.45rem 0 1.25rem;
+    padding: 0.85rem 1rem;
+    background: var(--acento);
+    border: 1px solid var(--acento);
+    border-radius: var(--radio-sm);
+    color: var(--acento-tinta);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.login-container button:hover {
+    background: var(--acento-hover);
+    border-color: var(--acento-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--sombra-btn);
+}
+
+.login-container button:active {
+    transform: none;
+    box-shadow: none;
+}
+
+.login-container form p {
+    margin: 0.55rem 0 0;
+    font-size: 0.84rem;
+}
+
+.login-container form p a {
+    color: var(--tinta-2);
+    text-decoration: none;
+}
+
+.login-container form p:first-of-type a {
+    color: var(--acento-texto);
+    font-weight: 600;
+}
+
+.login-container form p a:hover {
+    color: var(--tinta);
+    text-decoration: underline;
+}
+
+.login-container .mensaje-error {
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 420px) {
+    .login-container {
+        padding: 1.5rem 1.25rem;
+    }
+}

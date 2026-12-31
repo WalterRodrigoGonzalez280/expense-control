@@ -1,0 +1,186 @@
+/* Tarjetas de acciones del panel: iconos visibles en fichas limpias y escaneables */
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    align-items: stretch;
+    gap: 1.1rem;
+}
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    height: 100%;
+    min-height: 168px;
+    padding: 1.4rem 1.4rem 1.35rem;
+    background: var(--papel-hoja);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-hoja);
+    color: var(--tinta);
+    text-decoration: none;
+    transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.card::after {
+    content: "Abrir →";
+    display: inline-block;
+    margin-top: 1.1rem;
+    color: var(--tinta-3);
+    font-size: 0.76rem;
+    font-weight: 600;
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.card:hover {
+    border-color: var(--acento-borde);
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-hover);
+}
+
+.card:hover::after {
+    color: var(--acento-texto);
+    transform: translateX(2px);
+}
+
+.card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0.45rem;
+    text-align: left;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.card-icon {
+    display: none;
+}
+
+.card-title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+    color: var(--tinta);
+    font-family: var(--fuente-titulo);
+    font-size: clamp(1.18rem, 1.7vw, 1.36rem);
+    font-weight: 600;
+    line-height: 1.18;
+}
+
+.card-title i,
+.card-title svg.lucide {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 10px;
+    background: var(--acento-suave);
+    border-radius: 10px;
+    color: var(--acento-texto);
+    font-size: 1.05rem;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.card-desc {
+    max-width: 34ch;
+    color: var(--tinta-2);
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+/* Acción principal destacada sin gradientes */
+.cargar-gastos,
+.editar-usuarios {
+    border-top: 3px solid var(--acento);
+}
+
+.cargar-gastos .card-title i,
+.cargar-gastos .card-title svg.lucide,
+.editar-usuarios .card-title i,
+.editar-usuarios .card-title svg.lucide {
+    background: var(--acento);
+    color: var(--acento-tinta);
+}
+
+.cargar-gastos::after,
+.editar-usuarios::after {
+    color: var(--acento-texto);
+}
+
+/* Acentos cromáticos sutiles y coherentes por función */
+.mis-gastos .card-title i,
+.mis-gastos .card-title svg.lucide {
+    background: rgba(59, 89, 120, 0.1);
+    color: #3b5978;
+}
+
+.limite-gastos .card-title i,
+.limite-gastos .card-title svg.lucide {
+    background: var(--aviso-suave);
+    color: var(--aviso);
+}
+
+.crear-categorias .card-title i,
+.crear-categorias .card-title svg.lucide {
+    background: var(--ok-suave);
+    color: var(--ok);
+}
+
+.estadisticas .card-title i,
+.estadisticas .card-title svg.lucide {
+    background: var(--acento-suave);
+    color: var(--acento-texto);
+}
+
+.editar-gastos .card-title i,
+.editar-gastos .card-title svg.lucide,
+.editar-limites .card-title i,
+.editar-limites .card-title svg.lucide,
+.editar-categorias .card-title i,
+.editar-categorias .card-title svg.lucide,
+.editar-categorias-globales .card-title i,
+.editar-categorias-globales .card-title svg.lucide {
+    background: var(--papel-alt);
+    color: var(--tinta-2);
+}
+
+body.oscuro .mis-gastos .card-title i,
+body.oscuro .mis-gastos .card-title svg.lucide {
+    background: rgba(126, 166, 204, 0.16);
+    color: #9dc0e2;
+}
+
+.cards-grid-admin {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 1024px) {
+    .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .cards-grid,
+    .cards-grid-admin {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        min-height: 140px;
+        padding: 1.25rem;
+    }
+}

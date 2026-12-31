@@ -1,0 +1,487 @@
+/* Resumen de gastos: estado de cuenta moderno con categorías diferenciadas */
+
+body {
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.container {
+    width: min(100%, 1080px);
+    margin: 0 auto;
+}
+
+header {
+    margin-bottom: 1.35rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--linea);
+}
+
+header h1 {
+    margin-bottom: 0;
+    font-size: clamp(2rem, 4.8vw, 3rem);
+}
+
+.summary-cards {
+    margin-bottom: 1.25rem;
+}
+
+.card {
+    position: relative;
+    padding: 1.35rem 1.6rem 1.45rem;
+    background: var(--papel-hoja);
+    border: 1px solid var(--linea);
+    border-left: 5px solid var(--acento);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-hoja);
+}
+
+.card-title {
+    margin-bottom: 0.4rem;
+    color: var(--tinta-3);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.card-amount,
+.card.expenses .card-amount {
+    color: var(--tinta);
+    font-family: var(--fuente-titulo);
+    font-size: clamp(2.4rem, 6.5vw, 3.8rem);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+}
+
+.main-content {
+    padding: clamp(1.15rem, 3vw, 1.85rem);
+    background: var(--papel-hoja);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-hoja);
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 0.9rem 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.35rem;
+    border-bottom: 1px dashed var(--linea-fuerte);
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.filter-group label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    margin-bottom: 0.35rem;
+    color: var(--tinta-2);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.filter-group label i,
+.filter-group label svg.lucide {
+    width: 13px;
+    height: 13px;
+    color: var(--tinta-3);
+}
+
+.filters input,
+.filters select {
+    width: 100%;
+    padding: 0.58rem 0.78rem;
+    background-color: var(--papel);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio-sm);
+    color: var(--tinta);
+    font-size: 0.88rem;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.filters select {
+    appearance: none;
+    padding-right: 2rem;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23525c55' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.6' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.6rem center;
+    background-size: 14px;
+    cursor: pointer;
+}
+
+body.oscuro .filters select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23adb5af' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.6' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+}
+
+.filters input:focus,
+.filters select:focus {
+    background-color: var(--papel-hoja);
+    border-color: var(--acento);
+    box-shadow: var(--anillo-foco);
+}
+
+.expense-list {
+    margin-top: 0;
+}
+
+.expense-list h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0 0 0.5rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--linea);
+    font-family: var(--fuente-titulo);
+    font-size: clamp(1.25rem, 2.6vw, 1.5rem);
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+.expense-list h2 > i,
+.expense-list h2 > svg.lucide {
+    width: 18px;
+    height: 18px;
+    color: var(--acento-texto);
+}
+
+.btn-sort {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-left: auto;
+    padding: 0.4rem 0.78rem;
+    background: var(--papel);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio-sm);
+    color: var(--tinta-2);
+    font-family: var(--fuente-texto);
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.btn-sort i,
+.btn-sort svg.lucide {
+    width: 14px;
+    height: 14px;
+    color: var(--acento-texto);
+}
+
+.btn-sort:hover {
+    background: var(--acento-suave);
+    border-color: var(--acento-borde);
+    color: var(--acento-texto);
+}
+
+.expense-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 7rem 8.5rem;
+    gap: 0.3rem 1rem;
+    align-items: center;
+    padding: 0.9rem 0.65rem;
+    margin: 0;
+    border-bottom: 1px solid var(--linea);
+    border-radius: var(--radio-xs);
+    transition: background 0.12s ease;
+}
+
+.expense-item:last-of-type {
+    border-bottom: 0;
+}
+
+.expense-item:hover {
+    background: var(--papel-hover);
+}
+
+.expense-details {
+    min-width: 0;
+}
+
+.expense-description {
+    margin: 0.32rem 0 0;
+    color: var(--tinta);
+    font-size: 0.93rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+/* Badges de categoría con paleta mineral armoniosa */
+.expense-category,
+.category-food,
+.category-transport,
+.category-entertainment,
+.category-health,
+.category-shopping,
+.category-others {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.18rem 0.58rem;
+    background: var(--papel-alt);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio-pill);
+    color: var(--tinta-2);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.expense-category::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radio-pill);
+    background: currentColor;
+    opacity: 0.85;
+}
+
+.category-food {
+    background: rgba(184, 111, 36, 0.1);
+    border-color: rgba(184, 111, 36, 0.25);
+    color: #9a5a18;
+}
+
+.category-transport {
+    background: rgba(59, 89, 120, 0.1);
+    border-color: rgba(59, 89, 120, 0.24);
+    color: #2f4d6d;
+}
+
+.category-entertainment {
+    background: var(--acento-suave);
+    border-color: var(--acento-borde);
+    color: var(--acento-texto);
+}
+
+.category-health {
+    background: rgba(31, 122, 76, 0.1);
+    border-color: rgba(31, 122, 76, 0.24);
+    color: #1f7a4c;
+}
+
+.category-shopping {
+    background: rgba(185, 56, 44, 0.09);
+    border-color: rgba(185, 56, 44, 0.22);
+    color: #a63226;
+}
+
+body.oscuro .category-food {
+    background: rgba(230, 168, 76, 0.15);
+    border-color: rgba(230, 168, 76, 0.3);
+    color: #ebba6d;
+}
+
+body.oscuro .category-transport {
+    background: rgba(126, 166, 204, 0.15);
+    border-color: rgba(126, 166, 204, 0.3);
+    color: #9ec0e2;
+}
+
+body.oscuro .category-health {
+    background: rgba(91, 194, 140, 0.15);
+    border-color: rgba(91, 194, 140, 0.3);
+    color: #77d4a3;
+}
+
+body.oscuro .category-shopping {
+    background: rgba(239, 126, 115, 0.15);
+    border-color: rgba(239, 126, 115, 0.3);
+    color: #f39990;
+}
+
+.expense-notes {
+    margin-top: 0.22rem;
+    color: var(--tinta-3);
+    font-size: 0.8rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.expense-date {
+    color: var(--tinta-3);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.expense-amount {
+    color: var(--tinta);
+    font-family: var(--fuente-titulo);
+    font-size: 1.15rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.no-expenses {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 2.5rem 1rem;
+    color: var(--tinta-3);
+    font-size: 0.92rem;
+    text-align: center;
+    background: var(--papel);
+    border: 1px dashed var(--linea-fuerte);
+    border-radius: var(--radio-sm);
+    margin-top: 0.5rem;
+}
+
+.no-expenses p {
+    margin: 0;
+}
+
+.no-expenses svg.lucide {
+    width: 28px;
+    height: 28px;
+    color: var(--tinta-3);
+    opacity: 0.8;
+}
+
+.paginacion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 1.1rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--linea-fuerte);
+}
+
+.btn-pagina {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.45rem 0.9rem;
+    background: var(--papel);
+    border: 1px solid var(--linea-fuerte);
+    border-radius: var(--radio-sm);
+    color: var(--tinta);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.btn-pagina:hover {
+    border-color: var(--acento);
+    color: var(--acento-texto);
+    background: var(--acento-suave);
+}
+
+.pagina-actual {
+    color: var(--tinta-3);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.back-button-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 1.4rem;
+}
+
+.btn-volver,
+.btn-pdf {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0.72rem 1.2rem;
+    border: 1px solid transparent;
+    border-radius: var(--radio-sm);
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-volver {
+    background: var(--papel-hoja);
+    border-color: var(--linea-fuerte);
+    color: var(--tinta);
+}
+
+.btn-volver:hover {
+    border-color: var(--tinta);
+    background: var(--papel-hover);
+}
+
+.btn-pdf {
+    background: var(--acento);
+    border-color: var(--acento);
+    color: var(--acento-tinta);
+}
+
+.btn-pdf:hover {
+    background: var(--acento-hover);
+    border-color: var(--acento-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--sombra-btn);
+}
+
+.btn-volver svg.lucide,
+.btn-pdf svg.lucide {
+    width: 15px;
+    height: 15px;
+}
+
+@media (max-width: 720px) {
+    .expense-item {
+        grid-template-columns: 1fr auto;
+        gap: 0.35rem 0.8rem;
+    }
+
+    .expense-details {
+        grid-column: 1 / -1;
+    }
+
+    .expense-date {
+        text-align: left;
+    }
+
+    .expense-amount {
+        font-size: 1.06rem;
+    }
+
+    .expense-list h2 {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 460px) {
+    .filters {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .filter-group:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .back-button-container {
+        flex-direction: column;
+    }
+
+    .btn-volver,
+    .btn-pdf {
+        width: 100%;
+    }
+}

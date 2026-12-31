@@ -1,0 +1,148 @@
+/* Restablecer contraseña */
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 1.25rem;
+}
+
+.container {
+    width: min(100%, 420px);
+    padding: clamp(1.75rem, 5vw, 2.4rem);
+    background: var(--papel-hoja);
+    border: 1px solid var(--linea);
+    border-top: 4px solid var(--acento);
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(22, 26, 23, 0.04), 0 18px 44px rgba(22, 26, 23, 0.07);
+    text-align: left;
+}
+
+.container .folio {
+    margin-bottom: 0.6rem;
+}
+
+.container h2 {
+    margin-bottom: 0.45rem;
+    font-size: clamp(1.85rem, 5vw, 2.3rem);
+}
+
+.auth-bajada {
+    margin: 0 0 1.4rem;
+    color: var(--tinta-2);
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+}
+
+.input-group {
+    position: relative;
+    width: 100%;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 0.68rem 2.6rem 0.68rem 0.85rem;
+    background: var(--papel);
+    border: 1px solid var(--linea-fuerte);
+    border-radius: var(--radio-sm);
+    outline: none;
+    font-size: 0.96rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.input-group input::placeholder {
+    color: var(--tinta-3);
+}
+
+.input-group input:focus {
+    background: var(--papel-hoja);
+    border-color: var(--acento);
+    box-shadow: var(--anillo-foco);
+}
+
+.toggle-password {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    opacity: 0.52;
+    user-select: none;
+}
+
+body.oscuro .toggle-password {
+    filter: invert(0.88);
+    opacity: 0.8;
+}
+
+button {
+    width: 100%;
+    margin-top: 0.35rem;
+    padding: 0.85rem 1rem;
+    background: var(--acento);
+    border: 1px solid var(--acento);
+    border-radius: var(--radio-sm);
+    color: var(--acento-tinta);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover {
+    background: var(--acento-hover);
+    border-color: var(--acento-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--sombra-btn);
+}
+
+.success,
+.error {
+    margin: 0.8rem 0 0;
+    padding: 0.78rem 0.95rem;
+    border: 1px solid;
+    border-left-width: 3px;
+    border-radius: var(--radio-sm);
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.success {
+    border-color: var(--ok-borde);
+    border-left-color: var(--ok);
+    background: var(--ok-suave);
+    color: var(--ok);
+}
+
+.error {
+    border-color: var(--alerta-borde);
+    border-left-color: var(--alerta);
+    background: var(--alerta-suave);
+    color: var(--alerta);
+}
+
+.success a {
+    color: var(--ok);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+input:user-invalid {
+    border-color: var(--alerta);
+}
+
+@media (max-width: 420px) {
+    .container {
+        padding: 1.5rem 1.25rem;
+    }
+}

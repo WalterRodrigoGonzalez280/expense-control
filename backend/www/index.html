@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="stylesheet" href="css/temas.css">
+    <link rel="stylesheet" href="css/base.css">
+    <script>
+        if (/(?:^|;\s*)paleta=verde(?:;|$)/.test(document.cookie)) {
+            document.documentElement.classList.add('paleta-verde');
+        }
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Control</title>
+    <meta name="description"
+        content="Expense Control: Gestiona tus gastos de manera inteligente con reportes diarios, semanales y mensuales.">
+    <link rel="icon" href="assets/img/Logo.png" type="image/png">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="preload" as="image" href="assets/img/Logo3.png">
+</head>
+
+<body>
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="#inicio" class="logo">
+                <span class="logo-marca">
+                    <img src="./assets/img/Logo3.png" alt="Logo de Expense Control" width="28" height="28">
+                </span>
+                <span class="logo-nombre">Expense Control</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#aplicacion">Funciones</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+            </ul>
+            <a href="login/login.php" class="nav-acceso">Entrar</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <p class="folio">Control de gastos personales</p>
+                    <h1>Tus gastos,<br>en orden.</h1>
+                    <p class="hero-bajada">Anotá cada movimiento en segundos, fijá un límite mensual y revisá a dónde
+                        va tu plata con reportes diarios, semanales y mensuales.</p>
+
+                    <div class="btn-container">
+                        <a href="registro/registro.php" class="btn btn-primary">Crear cuenta gratis</a>
+                        <a href="login/login.php" class="btn btn-secondary">Iniciar sesión</a>
+                    </div>
+
+                    <ul class="hero-claves" aria-label="Características principales">
+                        <li><span class="clave-dot"></span>Sin planillas complicadas</li>
+                        <li><span class="clave-dot"></span>Categorías propias</li>
+                        <li><span class="clave-dot"></span>Exportación a PDF</li>
+                    </ul>
+                </div>
+
+                <aside class="hero-muestra" aria-label="Vista previa de resumen de gastos">
+                    <div class="muestra-encabezado">
+                        <div>
+                            <span class="muestra-sub">Resumen mensual</span>
+                            <span class="muestra-mes">Diciembre 2026</span>
+                        </div>
+                        <span class="muestra-estado">En límite</span>
+                    </div>
+
+                    <div class="muestra-destacado">
+                        <span class="muestra-etiqueta">Total gastado</span>
+                        <div class="muestra-total-fila">
+                            <strong class="muestra-total">$ 184.500</strong>
+                            <span class="muestra-limite">de $ 250.000</span>
+                        </div>
+                        <div class="muestra-progreso" role="progressbar" aria-valuenow="74" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso del límite mensual">
+                            <span class="progreso-relleno" style="width: 74%"></span>
+                        </div>
+                        <div class="muestra-progreso-meta">
+                            <span>74% del límite usado</span>
+                            <span class="muestra-disponible">$ 65.500 disponibles</span>
+                        </div>
+                    </div>
+
+                    <div class="muestra-distribucion" aria-hidden="true">
+                        <span class="seg seg-vivienda" style="width: 50%"></span>
+                        <span class="seg seg-alimento" style="width: 26%"></span>
+                        <span class="seg seg-ocio" style="width: 12%"></span>
+                        <span class="seg seg-transporte" style="width: 12%"></span>
+                    </div>
+
+                    <ul class="muestra-renglones">
+                        <li>
+                            <span class="renglon-punto punto-vivienda" aria-hidden="true"></span>
+                            <div class="renglon-info">
+                                <span class="renglon-cat">Vivienda</span>
+                                <span class="renglon-desc">Expensas y servicios</span>
+                            </div>
+                            <div class="renglon-derecha">
+                                <span class="renglon-monto">$ 92.000</span>
+                                <span class="renglon-pct">50%</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="renglon-punto punto-alimento" aria-hidden="true"></span>
+                            <div class="renglon-info">
+                                <span class="renglon-cat">Alimentación</span>
+                                <span class="renglon-desc">Compra semanal</span>
+                            </div>
+                            <div class="renglon-derecha">
+                                <span class="renglon-monto">$ 48.200</span>
+                                <span class="renglon-pct">26%</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="renglon-punto punto-ocio" aria-hidden="true"></span>
+                            <div class="renglon-info">
+                                <span class="renglon-cat">Ocio</span>
+                                <span class="renglon-desc">Cine y salidas</span>
+                            </div>
+                            <div class="renglon-derecha">
+                                <span class="renglon-monto">$ 22.500</span>
+                                <span class="renglon-pct">12%</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="renglon-punto punto-transporte" aria-hidden="true"></span>
+                            <div class="renglon-info">
+                                <span class="renglon-cat">Transporte</span>
+                                <span class="renglon-desc">SUBE y combustible</span>
+                            </div>
+                            <div class="renglon-derecha">
+                                <span class="renglon-monto">$ 21.800</span>
+                                <span class="renglon-pct">12%</span>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="muestra-pie">
+                        <span>12 movimientos</span>
+                        <span>Ejemplo ilustrativo</span>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="franja-flujo" aria-label="Cómo funciona">
+            <div class="container flujo-grid">
+                <div class="flujo-paso">
+                    <span class="flujo-num">01</span>
+                    <div>
+                        <strong>Registrá tus gastos</strong>
+                        <span>Monto, categoría, fecha y método de pago.</span>
+                    </div>
+                </div>
+                <div class="flujo-paso">
+                    <span class="flujo-num">02</span>
+                    <div>
+                        <strong>Fijá tu límite</strong>
+                        <span>Definí un tope por período y recibí alertas.</span>
+                    </div>
+                </div>
+                <div class="flujo-paso">
+                    <span class="flujo-num">03</span>
+                    <div>
+                        <strong>Analizá el total</strong>
+                        <span>Gráficos claros por categoría y reporte PDF.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section seccion-funciones" id="aplicacion">
+            <div class="container">
+                <div class="seccion-cabecera animate-on-scroll">
+                    <p class="folio">Funciones</p>
+                    <h2 class="section-title">Todo lo que necesitás para controlar tus gastos</h2>
+                    <p class="section-subtitle">Herramientas simples, claras y pensadas para el día a día.</p>
+                </div>
+
+                <div class="features-grid">
+                    <article class="feature-card animate-on-scroll">
+                        <div class="feature-icon" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        </div>
+                        <div class="feature-texto">
+                            <h3>Reportes diarios</h3>
+                            <p>Mantenete al día con informes automáticos que resumen tus movimientos cada 24 horas.</p>
+                        </div>
+                    </article>
+
+                    <article class="feature-card animate-on-scroll">
+                        <div class="feature-icon" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                        </div>
+                        <div class="feature-texto">
+                            <h3>Carga rápida de gastos</h3>
+                            <p>Anotá cada compra con descripción, notas y método de pago en pocos segundos.</p>
+                        </div>
+                    </article>
+
+                    <article class="feature-card animate-on-scroll">
+                        <div class="feature-icon" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                        </div>
+                        <div class="feature-texto">
+                            <h3>Límite mensual</h3>
+                            <p>Establecé tu propio presupuesto por período para no pasarte de lo planeado.</p>
+                        </div>
+                    </article>
+
+                    <article class="feature-card animate-on-scroll">
+                        <div class="feature-icon" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        </div>
+                        <div class="feature-texto">
+                            <h3>Alertas a tu medida</h3>
+                            <p>Configurá notificaciones dentro de la app para recordar registrar y controlar tus límites.</p>
+                        </div>
+                    </article>
+
+                    <article class="feature-card animate-on-scroll">
+                        <div class="feature-icon" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                        </div>
+                        <div class="feature-texto">
+                            <h3>Categorías propias</h3>
+                            <p>Usá las categorías predefinidas o creá las tuyas para ordenar mejor cada gasto.</p>
+                        </div>
+                    </article>
+
+                    <article class="feature-card animate-on-scroll">
+                        <div class="feature-icon" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <div class="feature-texto">
+                            <h3>Cuenta personal segura</h3>
+                            <p>Acceso protegido para que solo vos veas, edites y exportes tu historial de gastos.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="nosotros">
+            <div class="container">
+                <div class="about-card animate-on-scroll">
+                    <div class="about-text">
+                        <p class="folio">Quiénes somos</p>
+                        <h2 class="section-title">Un proyecto de estudiantes para ordenar las cuentas</h2>
+                        <p>Somos un grupo de estudiantes de la carrera Analista de Sistemas en el instituto ISFT 177.
+                            Este proyecto forma parte de una materia de desarrollo de software, donde aplicamos
+                            programación, bases de datos y trabajo colaborativo.</p>
+                        <p>Nuestro objetivo con Expense Control es ofrecer una herramienta práctica para gestionar
+                            gastos personales, visualizar reportes diarios, semanales y mensuales, y mejorar la
+                            administración de tus finanzas.</p>
+                    </div>
+                    <div class="about-image">
+                        <span class="sello-instituto">
+                            <img src="assets/img/logoisft177.png" alt="Logo del Instituto ISFT 177">
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>&copy; 2025 Expense Control. Todos los derechos reservados.</p>
+            <a href="login/login.php">Acceder a mi cuenta →</a>
+        </div>
+    </footer>
+
+    <script src="js/index.js"></script>
+</body>
+
+</html>

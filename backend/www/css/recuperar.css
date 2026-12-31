@@ -1,0 +1,147 @@
+/* Recuperar contraseña */
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 1.25rem;
+}
+
+.container {
+    width: min(100%, 420px);
+    padding: clamp(1.75rem, 5vw, 2.4rem);
+    background: var(--papel-hoja);
+    border: 1px solid var(--linea);
+    border-top: 4px solid var(--acento);
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(22, 26, 23, 0.04), 0 18px 44px rgba(22, 26, 23, 0.07);
+}
+
+.container .folio {
+    margin-bottom: 0.6rem;
+}
+
+.container h2 {
+    margin-bottom: 0.45rem;
+    font-size: clamp(1.85rem, 5vw, 2.3rem);
+}
+
+.auth-bajada {
+    margin: 0 0 1.4rem;
+    color: var(--tinta-2);
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+label {
+    color: var(--tinta-2);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+input[type="email"],
+input[type="password"] {
+    padding: 0.68rem 0.85rem;
+    background: var(--papel);
+    border: 1px solid var(--linea-fuerte);
+    border-radius: var(--radio-sm);
+    outline: none;
+    font-size: 0.96rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+input:focus {
+    background: var(--papel-hoja);
+    border-color: var(--acento);
+    box-shadow: var(--anillo-foco);
+}
+
+button {
+    width: 100%;
+    margin-top: 0.6rem;
+    padding: 0.85rem 1rem;
+    background: var(--acento);
+    border: 1px solid var(--acento);
+    border-radius: var(--radio-sm);
+    color: var(--acento-tinta);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover {
+    background: var(--acento-hover);
+    border-color: var(--acento-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--sombra-btn);
+}
+
+.success,
+.error,
+.mensaje-ok,
+.mensaje-error {
+    margin: 0.9rem 0 0;
+    padding: 0.78rem 0.95rem;
+    border: 1px solid;
+    border-left-width: 3px;
+    border-radius: var(--radio-sm);
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.success,
+.mensaje-ok {
+    border-color: var(--ok-borde);
+    border-left-color: var(--ok);
+    background: var(--ok-suave);
+    color: var(--ok);
+}
+
+.error,
+.mensaje-error {
+    border-color: var(--alerta-borde);
+    border-left-color: var(--alerta);
+    background: var(--alerta-suave);
+    color: var(--alerta);
+}
+
+.mensaje-ok a,
+.success a {
+    color: var(--ok);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.auth-links {
+    margin-top: 1.25rem;
+    padding-top: 0.95rem;
+    border-top: 1px dashed var(--linea-fuerte);
+    font-size: 0.84rem;
+}
+
+.auth-links a {
+    color: var(--acento-texto);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-links a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 420px) {
+    .container {
+        padding: 1.5rem 1.25rem;
+    }
+}

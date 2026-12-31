@@ -1,0 +1,151 @@
+/* Registro: alta de cuenta */
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 1.25rem;
+}
+
+.form-wrapper {
+    width: min(100%, 460px);
+    padding: clamp(1.75rem, 5vw, 2.4rem);
+    background: var(--papel-hoja);
+    border: 1px solid var(--linea);
+    border-top: 4px solid var(--acento);
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(22, 26, 23, 0.04), 0 18px 44px rgba(22, 26, 23, 0.07);
+}
+
+.form-wrapper .folio {
+    margin-bottom: 0.6rem;
+}
+
+.form-title {
+    margin: 0 0 0.45rem;
+    color: var(--tinta);
+    font-size: clamp(1.9rem, 5.5vw, 2.35rem);
+    font-weight: 600;
+    line-height: 1.08;
+}
+
+.auth-bajada {
+    margin: 0 0 1.45rem;
+    color: var(--tinta-2);
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.input-group {
+    margin-bottom: 1.15rem;
+}
+
+.input-label {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--tinta-2);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.input-field {
+    width: 100%;
+    padding: 0.68rem 0.85rem;
+    background: var(--papel);
+    border: 1px solid var(--linea-fuerte);
+    border-radius: var(--radio-sm);
+    outline: none;
+    font-size: 0.96rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.input-field::placeholder {
+    color: var(--tinta-3);
+}
+
+.input-field:focus {
+    background: var(--papel-hoja);
+    border-color: var(--acento);
+    box-shadow: var(--anillo-foco);
+}
+
+.input-field:invalid:not(:placeholder-shown) {
+    border-color: var(--alerta);
+}
+
+.validation-message {
+    display: none;
+    margin-top: 0.32rem;
+    color: var(--alerta);
+    font-size: 0.74rem;
+}
+
+.input-field:invalid:not(:placeholder-shown) + .validation-message {
+    display: block;
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.85rem 1rem;
+    background: var(--acento);
+    border: 1px solid var(--acento);
+    border-radius: var(--radio-sm);
+    color: var(--acento-tinta);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.submit-btn:hover {
+    background: var(--acento-hover);
+    border-color: var(--acento-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--sombra-btn);
+}
+
+.submit-btn:active {
+    transform: none;
+    box-shadow: none;
+}
+
+.success-message {
+    display: none;
+    margin-top: 1rem;
+    padding: 0.78rem 0.95rem;
+    border: 1px solid var(--ok-borde);
+    border-left: 3px solid var(--ok);
+    border-radius: var(--radio-sm);
+    background: var(--ok-suave);
+    color: var(--ok);
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+.auth-pie {
+    margin: 1.3rem 0 0;
+    padding-top: 0.95rem;
+    border-top: 1px dashed var(--linea-fuerte);
+    color: var(--tinta-2);
+    font-size: 0.84rem;
+}
+
+.auth-pie a {
+    color: var(--acento-texto);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-pie a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 420px) {
+    .form-wrapper {
+        padding: 1.5rem 1.25rem;
+    }
+}

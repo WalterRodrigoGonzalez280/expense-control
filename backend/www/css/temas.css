@@ -1,0 +1,122 @@
+/*
+ * temas.css: tokens de la paleta de colores de la aplicación.
+ *
+ * Define cada token --p-* dos veces: en :root los valores originales
+ * (paleta "morada", idéntica al render actual) y en :root.paleta-verde
+ * los equivalentes de la paleta verde, activable añadiendo la clase
+ * "paleta-verde" al elemento raíz. Sin la clase se usa la paleta morada.
+ */
+
+:root {
+    --p-1: #7400B8;
+    --p-2: #6930C3;
+    --p-3: #5E60CE;
+    --p-4: #5390D9;
+    --p-5: #4EA8DE;
+    --p-6: #48BFE3;
+    --p-7: #56CFE1;
+    --p-8: #64DFDF;
+    --p-9: #72EFDD;
+    --p-10: #80FFDB;
+    --p-violet: #660db9;
+    --p-blue-dark: #3437ec;
+    --p-blue-mid: #1e5bcc;
+    --p-blue-light: #0e90b8;
+    --p-hover-blue: #5849e4;
+    --p-hover-editar: #4b4fb0;
+    --p-teal-hover: #45b5d1;
+    --p-indigo: #4f46e5;
+    --p-violet-2: #7c3aed;
+    --p-grad-a: #667eea;
+    --p-grad-b: #764ba2;
+    --p-tint: #f0f8ff;
+    --p-tint-focus: #e6f4ff;
+    --p-tint-soft: #e0e7ff;
+    --p-border-tint: #d0e8f2;
+    --p-surface: #bde4fd;
+    --p-body-solid: #316ca7;
+    --p-btn-solid: #1056c6;
+    --p-btn-solid-hover: #4361ee;
+    --p-card-a: #72ddeb;
+    --p-card-b: #6e9df3;
+    --p-card-c: #851cc2;
+    --p-card-d: #7a53e4;
+    --p-dark-1: #240046;
+    --p-dark-2: #3c096c;
+    --p-pulse-1: #9d4edd;
+    --p-pulse-2: #c77dff;
+    --p-hover-est: #5e00a3;
+    --p-volver-a: #4facfe;
+    --p-volver-b: #00f2fe;
+    --p-volver-hover-a: #43e97b;
+    --p-volver-hover-b: #38f9d7;
+    --p-1-rgb: 116,0,184;
+    --p-2-rgb: 105,48,195;
+    --p-3-rgb: 94,96,206;
+    --p-4-rgb: 83,144,217;
+    --p-5-rgb: 78,168,222;
+    --p-6-rgb: 72,191,227;
+    --p-7-rgb: 86,207,225;
+    --p-grad-a-rgb: 102,126,234;
+    --p-indigo-rgb: 79,70,229;
+    --p-focus-rgb: 78,115,223;
+    --p-dark-hover-rgb: 100,181,246;
+    --p-acento-oscuro: #b89eff;
+}
+
+:root.paleta-verde {
+    --p-1: #1B5E20;
+    --p-2: #2E7D32;
+    --p-3: #388E3C;
+    --p-4: #43A047;
+    --p-5: #4CAF50;
+    --p-6: #66BB6A;
+    --p-7: #81C784;
+    --p-8: #A5D6A7;
+    --p-9: #C8E6C9;
+    --p-10: #E8F5E9;
+    --p-violet: #14532d;
+    --p-blue-dark: #2e7d32;
+    --p-blue-mid: #388e3c;
+    --p-blue-light: #43a047;
+    --p-hover-blue: #43a047;
+    --p-hover-editar: #14532d;
+    --p-teal-hover: #4caf50;
+    --p-indigo: #2e7d32;
+    --p-violet-2: #14532d;
+    --p-grad-a: #2e7d32;
+    --p-grad-b: #14532d;
+    --p-tint: #edf7ed;
+    --p-tint-focus: #edf7ed;
+    --p-tint-soft: #e8f5e9;
+    --p-border-tint: #dcebdc;
+    --p-surface: #c8e6c9;
+    --p-body-solid: #2e7d32;
+    --p-btn-solid: #2e7d32;
+    --p-btn-solid-hover: #388e3c;
+    --p-card-a: #81c784;
+    --p-card-b: #43a047;
+    --p-card-c: #1b5e20;
+    --p-card-d: #388e3c;
+    --p-dark-1: #0d2411;
+    --p-dark-2: #1b5e20;
+    --p-pulse-1: #43a047;
+    --p-pulse-2: #81c784;
+    --p-hover-est: #388e3c;
+    --p-volver-a: #43a047;
+    --p-volver-b: #a5d6a7;
+    --p-volver-hover-a: #66bb6a;
+    --p-volver-hover-b: #c8e6c9;
+    --p-1-rgb: 27,94,32;
+    --p-2-rgb: 46,125,50;
+    --p-3-rgb: 56,142,60;
+    --p-4-rgb: 67,160,71;
+    --p-5-rgb: 76,175,80;
+    --p-6-rgb: 102,187,106;
+    --p-7-rgb: 129,199,132;
+    --p-grad-a-rgb: 46,125,50;
+    --p-indigo-rgb: 46,125,50;
+    --p-focus-rgb: 67,160,71;
+    --p-dark-hover-rgb: 165,214,167;
+    --p-acento-oscuro: #81c784;
+}
